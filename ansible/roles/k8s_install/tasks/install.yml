@@ -1,0 +1,28 @@
+- name: Uninstall Kubernetes packages
+  community.general.apk:
+    name: "{{ kubernetes_packages }}"
+    update_cache: yes
+    state: absent
+
+- name: Install Kubernetes packages
+  community.general.apk:
+    name: "{{item}}=~{{ kubernetes_version }}"
+    update_cache: yes
+    state: present
+  loop: "{{ kubernetes_packages }}"
+
+- name: Set networking bridge parameters
+  ansible.posix.sysctl:
+    name: "{{ item.name }}"
+    value: "{{ item.value }}"
+    state: present
+    reload: yes
+  loop:
+    - { name: 'net.bridge.bridge-nf-call-ip6tables', value: 1 }
+    - { name: 'net.bridge.bridge-nf-call-iptables', value: 1 }
+
+- name: Enable and start containerd service
+  ansible.builtin.service:
+    name: containerd
+    enabled: yes
+    state: started

@@ -1,0 +1,15 @@
+- name: Check repos apk configuration
+  ansible.builtin.lineinfile:
+    path: /etc/apk/repositories
+    regexp: "{{ item.regexp }}"
+    line: "{{ item.line }}"
+    state: present
+  loop:
+    - { regexp: '^http://dl-cdn.alpinelinux.org/alpine/edge/main$', line: 'http://dl-cdn.alpinelinux.org/alpine/edge/main' }
+    - { regexp: '^http://dl-cdn.alpinelinux.org/alpine/edge/community$', line: 'http://dl-cdn.alpinelinux.org/alpine/edge/community' }
+    - { regexp: '^http://dl-cdn.alpinelinux.org/alpine/edge/testing$', line: 'http://dl-cdn.alpinelinux.org/alpine/edge/testing' }
+  become: yes
+
+- name: Update repositories
+  community.general.apk:
+    update_cache: true

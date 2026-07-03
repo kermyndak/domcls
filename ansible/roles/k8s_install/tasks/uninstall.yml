@@ -1,0 +1,11 @@
+- name: Uninstall Kubernetes packages
+  community.general.apk:
+    name: "{{ kubernetes_packages }}"
+    update_cache: yes
+    state: absent
+
+- name: Stop containerd service
+  ansible.builtin.service:
+    name: containerd
+    enabled: no
+    state: stopped

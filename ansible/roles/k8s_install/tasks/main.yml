@@ -1,0 +1,20 @@
+- name: Add Kubernetes apk repos 
+  block:
+    - name: Add Kubernetes apk repos
+      include_tasks: add_repos.yml
+  when: ansible_run_tags is defined and 'install' in ansible_run_tags
+  tags: install
+
+- name: Install Kubernetes packages
+  block:
+    - name: Install Kubernetes packages
+      include_tasks: install.yml
+  when: ansible_run_tags is defined and 'install' in ansible_run_tags
+  tags: install
+
+- name: Uninstall Kubernetes packages
+  block:
+    - name: Uninstall Kubernetes packages
+      include_tasks: uninstall.yml
+  when: ansible_run_tags is defined and 'uninstall' in ansible_run_tags
+  tags: uninstall
